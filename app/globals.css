@@ -1,0 +1,40 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  background-color: theme(colors.paper);
+  color: theme(colors.ink);
+  font-family: theme(fontFamily.sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle paper grain via a soft radial wash — quiet, not decorative noise. */
+body {
+  background-image: radial-gradient(
+    120% 80% at 50% -10%,
+    #ffffff 0%,
+    theme(colors.paper) 55%
+  );
+  min-height: 100dvh;
+}
+
+@layer utilities {
+  .font-feature-num {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
